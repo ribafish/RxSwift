@@ -1,0 +1,18 @@
+default_platform(:ios)
+
+platform :ios do
+  lane :tests do
+    scan(
+      workspace: "Rx.xcworkspace",
+      scheme: "AllTests-iOS",
+      device: ENV.fetch("SCAN_DEVICE", "iPhone 17"),
+      skip_build: true,
+      output_directory: "test-results",
+      output_types: "junit",
+      output_files: "fastlane-results.xml",
+      result_bundle: true,
+      result_bundle_path: "TestResults-fastlane.xcresult",
+      fail_build: false
+    )
+  end
+end
